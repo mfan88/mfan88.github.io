@@ -14,7 +14,7 @@ export const roles: Role[] = [
     title: 'Founder',
     org: 'fenna.tech',
     period: 'Jul 2026 to now',
-    detail: 'I design, build and ship practical software for clinics and caregivers. Three products so far: the Upload Portal, NavigateMyDay and kineō.',
+    detail: 'I design and build software for clinics and caregivers. So far that’s the Upload Portal, NavigateMyDay and kineō.',
     tools: 'TypeScript, Swift, Next.js, React Native, Postgres',
     href: '/work/kineo/',
   },
