@@ -11,7 +11,10 @@ const stack = ['Swift', 'Next.js', 'React Native', 'Postgres', 'Python', 'TypeSc
   description="Marcus Fan is a software engineer in Vancouver. See his projects, including the Upload Portal, NavigateMyDay and kineō, and his work experience."
 >
   <section class="hero">
-    <h1>Hi, I’m Marcus, a software engineer based in Vancouver<span class="badge" aria-hidden="true" data-words={stack.join('|')}>TypeScript</span></h1>
+    <div class="intro">
+      <h1>Hi, I’m Marcus, a software engineer based in Vancouver</h1>
+      <button class="badge" type="button" aria-label="Pause the list of languages" data-words={stack.join('|')}><span aria-hidden="true">TypeScript</span></button>
+    </div>
     <div class="cta">
       <a class="pill accent" href="#about">More about me <Arrow /></a>
       <a class="pill" href="#work">See my work <Arrow dir="down" /></a>
@@ -68,25 +71,37 @@ const stack = ['Swift', 'Next.js', 'React Native', 'Postgres', 'Python', 'TypeSc
 </Base>
 
 <script>
-  // Run through the stack once, then stop where it started
-  const badge = document.querySelector<HTMLElement>('.badge')!;
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const words = badge.dataset.words!.split('|');
-    let i = 0;
-    const timer = setInterval(() => {
-      badge.textContent = words[i++];
-      badge.animate([{ transform: 'rotate(8deg) scale(0.94)' }, { transform: 'rotate(8deg)' }], { duration: 250, easing: 'ease-out' });
-      if (i === words.length) clearInterval(timer);
-    }, 800);
-  }
+  // Cycle through the stack while the badge is on screen. Tapping it pauses.
+  // With reduced motion the word still changes, but nothing moves.
+  const badge = document.querySelector<HTMLButtonElement>('.badge')!;
+  const word = badge.querySelector('span')!;
+  const words = badge.dataset.words!.split('|');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let i = 0;
+  let paused = false;
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(badge);
+  badge.addEventListener('click', () => {
+    paused = !paused;
+    badge.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} the list of languages`);
+  });
+  setInterval(() => {
+    if (paused || !visible || document.hidden) return;
+    word.textContent = words[i++ % words.length];
+    if (!still.matches) {
+      badge.animate([{ transform: 'rotate(8deg) scale(0.9)' }, { transform: 'rotate(8deg)' }], { duration: 300, easing: 'ease-out' });
+    }
+  }, 1400);
 </script>
 
 <style>
   .hero { min-height: 94svh; padding: 8rem var(--pad) 0; display: grid; justify-items: center; align-content: center; text-align: center; }
-  .hero h1 { position: relative; max-width: 15.5em; }
+  .intro { position: relative; }
+  .hero h1 { max-width: 15.5em; }
   .badge {
     position: absolute; right: 0; bottom: calc(100% - 3.25rem); width: 7.25rem; height: 7.25rem; border-radius: 50%;
-    display: grid; place-items: center; background: var(--accent); font-size: 1rem; font-stretch: 100%; font-weight: 600; letter-spacing: -0.01em; transform: rotate(8deg);
+    display: grid; place-items: center; padding: 0; border: 0; background: var(--accent); color: var(--fg); cursor: pointer;
+    font: 600 1rem/1.2 var(--font); letter-spacing: -0.01em; transform: rotate(8deg);
   }
   .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2.75rem; }
   .line { width: 1px; height: 4.5rem; margin-top: 3rem; background: linear-gradient(var(--line), var(--fg)); }
