@@ -1,0 +1,58 @@
+---
+// Simplified drawing of the desktop home screen. All names are made up.
+const people = [['RP', 'Riley Placeholder', '6 Nov'], ['JS', 'Jordan Sample', '4 Nov'], ['CF', 'Casey Fictional', '3 Nov'], ['MT', 'Morgan Testcase', '22 Oct']];
+---
+<div class="scene">
+  <div class="win">
+    <div class="side">
+      <p class="clinic"><b>E</b>Example Physio</p>
+      <p class="on">Home</p><p>Patients</p><p>Invoices</p><p>Ready to invoice</p><p>Funding</p>
+    </div>
+    <div class="main">
+      <p class="q">Who are you seeing?</p>
+      <div class="search"><span class="typed">Jordan</span><i></i></div>
+      <div class="cols">
+        <div class="list">
+          {people.map(([i, n, d], k) => <div class:list={['row', { hit: k === 1 }]}><b>{i}</b><span>{n}</span><em>{d}</em></div>)}
+        </div>
+        <div class="todo">
+          <div><span>Ready to invoice</span><strong>3 visits</strong></div>
+          <div><span>Waiting on payment</span><strong>$215.25</strong></div>
+          <div><span>Drafts</span><strong>1</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  .win { position: absolute; left: 7%; top: 9%; width: 130em; height: 82em; background: #fbfaf9; color: #1d1f1e; border-radius: 2.4em; overflow: hidden; display: grid; grid-template-columns: 30em 1fr; box-shadow: 0 3em 9em rgba(0, 0, 0, 0.35); font-size: 1em; }
+  .side { background: #f1f0ec; border-right: 0.15em solid #e2e0da; padding: 3em 1.6em; }
+  .side p { font-size: 2em; padding: 0.55em 0.7em; border-radius: 0.4em; color: #55584f; white-space: nowrap; }
+  .side .on { background: #fff; color: #1d1f1e; font-weight: 600; }
+  .side .clinic { color: #1d1f1e; font-weight: 650; display: flex; align-items: center; gap: 0.5em; margin-bottom: 0.8em; }
+  .clinic b { width: 1.6em; height: 1.6em; border-radius: 0.3em; background: #2f7a69; color: #fff; display: grid; place-items: center; font-size: 0.9em; }
+  .main { padding: 4em; }
+  .q { font-size: 3.6em; font-weight: 650; letter-spacing: -0.02em; }
+  .search { margin: 1.2em 0; font-size: 2.2em; padding: 0.75em 1em; border: 0.09em solid #8d918a; border-radius: 0.45em; background: #f3f2ee; display: flex; align-items: center; }
+  .typed { display: inline-block; clip-path: inset(0); }
+  .search i { width: 0.1em; height: 1.2em; background: #2f7a69; margin-left: 0.1em; }
+  .cols { display: grid; grid-template-columns: 1.9fr 1fr; gap: 2.4em; align-items: start; }
+  .list { background: #fff; border: 0.15em solid #e2e0da; border-radius: 1em; overflow: hidden; }
+  .row { font-size: 2em; display: flex; align-items: center; gap: 0.7em; padding: 0.75em 1em; }
+  .row + .row { border-top: 0.08em solid #e9e7e1; }
+  .row b { width: 2em; height: 2em; border-radius: 50%; background: #e9e8e4; display: grid; place-items: center; font-size: 0.7em; font-weight: 600; }
+  .row span { font-weight: 600; } .row em { margin-left: auto; font-style: normal; color: #62665e; }
+  .hit { background: #dff2ea; }
+  .todo { display: grid; gap: 1.6em; }
+  .todo div { background: #fff; border: 0.15em solid #e2e0da; border-radius: 1em; padding: 1.8em; display: grid; gap: 0.4em; }
+  .todo span { font-size: 1.7em; font-weight: 600; white-space: nowrap; } .todo strong { font-size: 3em; font-weight: 550; letter-spacing: -0.02em; }
+  @container (min-width: 46rem) {
+    .win { font-size: 0.59em; left: auto; right: 6.5em; top: 50%; translate: 0 -50%; width: 106em; height: 68em; grid-template-columns: 27em 1fr; }
+  }
+  :global(.in) .typed { transition: clip-path 1s steps(6) 0.3s; }
+  :global(.in) .search i { transition: transform 1s steps(6) 0.3s; }
+  :global(.in) .hit { transition: background-color 0.4s 1.5s; }
+  :global(.anim:not(.in)) .typed { clip-path: inset(0 100% 0 0); }
+  :global(.anim:not(.in)) .search i { transform: translateX(-3.3em); }
+  :global(.anim:not(.in)) .hit { background-color: #fff; }
+</style>

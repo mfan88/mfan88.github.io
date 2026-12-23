@@ -1,0 +1,7 @@
+---
+interface Props { dir?: 'right' | 'down'; size?: number }
+const { dir = 'right', size = 18 } = Astro.props;
+---
+<svg class={dir} width={size} height={size} viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {dir === 'right' ? <path d="M3 9h12M10.5 4.5 15 9l-4.5 4.5" /> : <path d="M9 3v12M4.5 10.5 9 15l4.5-4.5" />}
+</svg>

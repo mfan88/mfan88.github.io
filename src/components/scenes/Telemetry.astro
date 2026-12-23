@@ -1,0 +1,35 @@
+---
+// Decorative traces, not real car data. Generated at build time.
+const W = 100;
+const trace = (f: (x: number) => number) =>
+  Array.from({ length: 201 }, (_, i) => `${i ? 'L' : 'M'}${(i * W) / 200} ${(10 - 8 * Math.min(1, Math.max(0, f(i / 200)))).toFixed(2)}`).join('');
+const corner = (x: number, c: number, w: number) => Math.exp(-(((x - c) / w) ** 2));
+const slow = (x: number) => corner(x, 0.22, 0.06) * 0.7 + corner(x, 0.5, 0.05) * 0.5 + corner(x, 0.76, 0.08) * 0.8;
+const rows = [
+  { name: 'Speed', color: '#ff8f66', d: trace((x) => 0.9 - slow(x) + 0.04 * Math.sin(x * 60)) },
+  { name: 'Throttle', color: '#8fd6ff', d: trace((x) => (slow(x + 0.02) > 0.18 ? 0.05 : 0.92)) },
+  { name: 'Brake', color: '#ff9ecb', d: trace((x) => slow(x + 0.045) * 1.1 - slow(x) * 0.6) },
+  { name: 'Steering', color: '#d9f08a', d: trace((x) => 0.5 + corner(x, 0.23, 0.05) * 0.4 - corner(x, 0.51, 0.04) * 0.35 + corner(x, 0.78, 0.07) * 0.45) },
+];
+---
+<div class="scene">
+  <div class="panel">
+    {rows.map((r) => (
+      <div class="ch" style={`color:${r.color}`}>
+        <p>{r.name}</p>
+        <svg viewBox="0 0 100 12" preserveAspectRatio="none" fill="none"><path d={r.d} stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" /></svg>
+      </div>
+    ))}
+    <i class="scan"></i>
+  </div>
+</div>
+<style>
+  .panel { position: absolute; inset: 9% 0 auto; display: grid; gap: 3em; }
+  .ch p { font-size: 2.5em; padding-left: 3.2em; font-weight: 500; }
+  .ch svg { display: block; width: 100%; height: 14.5em; border-bottom: 1px solid rgba(255, 255, 255, 0.14); clip-path: inset(-10% 0); }
+  .scan { position: absolute; inset: 0 auto 0 0; width: 1px; background: #fff; opacity: 0; }
+  :global(.in) .ch svg { transition: clip-path 2.6s linear; }
+  :global(.in) .scan { animation: scan 2.6s linear; }
+  :global(.anim:not(.in)) .ch svg { clip-path: inset(-10% 100% -10% 0); }
+  @keyframes scan { from { left: 0; opacity: 0.6; } to { left: 100%; opacity: 0.6; } }
+</style>

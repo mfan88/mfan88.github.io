@@ -1,0 +1,34 @@
+---
+// Illustration of the error message change. The trace is a generic Salesforce example.
+---
+<div class="scene">
+  <pre class="trace">System.DmlException: Update failed.
+First exception on row 0;
+first error:
+FIELD_CUSTOM_VALIDATION_EXCEPTION,
+Discount__c: []
+
+Class.QuoteService.save: line 214
+Class.QuoteEditorCtrl.commit: line 88
+Trigger.QuoteTrigger: line 12
+AnonymousBlock: line 1, column 1</pre>
+  <div class="card">
+    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#b3261e" /><path d="M12 6.8v6.2M12 16.3v.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" /></svg>
+    <div>
+      <p class="t">This quote wasn’t saved</p>
+      <p class="m">The discount is above your approval limit. Lower it, or send the quote for approval.</p>
+      <div class="acts"><b>Edit discount</b><span>Send for approval</span></div>
+    </div>
+  </div>
+</div>
+<style>
+  .trace { position: absolute; left: 8%; right: 8%; top: 12%; height: 26em; margin: 0; background: #8e1f18; color: #ffd9d4; border-radius: 0.8em; padding: 1.4em; overflow: hidden; font: 2.35em / 1.7 var(--mono); }
+  .card { position: absolute; left: 14%; right: 4%; top: 53cqw; background: #fff; color: #241f1b; border-radius: 2.4em; padding: 3.6em; display: grid; grid-template-columns: 5.4em 1fr; gap: 2.4em; box-shadow: 0 3em 9em rgba(40, 20, 10, 0.3); }
+  .card svg { width: 5.4em; }
+  .t { font-size: 3.7em; font-weight: 650; letter-spacing: -0.02em; }
+  .m { font-size: 2.7em; margin: 0.5em 0 1em; color: #4c453f; line-height: 1.45; }
+  .acts { display: flex; gap: 1.6em; } .acts > * { font-size: 2.4em; font-weight: 600; padding: 0.55em 0.9em; border-radius: 0.5em; white-space: nowrap; }
+  .acts b { background: #241f1b; color: #fff; } .acts span { border: 0.08em solid #b9b1a9; }
+  :global(.in) .card { transition: opacity 0.4s 0.7s, transform 0.8s var(--ease) 0.7s; }
+  :global(.anim:not(.in)) .card { opacity: 0; transform: translateY(10em); }
+</style>

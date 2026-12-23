@@ -1,0 +1,34 @@
+---
+// Illustration of two devices catching up after being offline
+const notes = ['Riley, follow-up note', 'Casey, first visit', 'Invoice INV-0003'];
+---
+<div class="scene">
+  <div class="dev mac">
+    <div class="top"><p>Computer</p><span class="st"><b class="off">Offline</b><b class="ok">Synced</b></span></div>
+    {notes.map((x) => <div class="it">{x}</div>)}
+  </div>
+  <svg class="wire" viewBox="0 0 20 24" fill="none" stroke="#1d5a4b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"><path class="l" pathLength="1" d="M4 1v14a4 4 0 0 0 4 4h11M16 16l3 3-3 3" /></svg>
+  <div class="dev ph">
+    <div class="top"><p>iPhone</p><span class="st"><b class="off">Waiting</b><b class="ok">Synced</b></span></div>
+    {notes.map((x, i) => <div class="it in-it" style={`--n:${i}`}>{x}</div>)}
+  </div>
+</div>
+<style>
+  .dev { position: absolute; background: #fff; color: #12302a; padding: 3em; box-shadow: 0 3em 7em rgba(18, 60, 48, 0.2); }
+  .mac { left: 8%; top: 11%; width: 64em; border-radius: 2.4em; }
+  .ph { right: 8%; top: 55cqw; width: 50em; border-radius: 5em; padding: 3.4em 3em; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2em; }
+  .top p { font-size: 3em; font-weight: 650; }
+  .st { display: grid; } .st b { grid-area: 1 / 1; font-size: 2em; font-weight: 600; padding: 0.35em 0.8em; border-radius: 2em; text-align: center; }
+  .ok { background: #d5f0e2; color: #14573f; } .off { background: #f9e7c4; color: #6b4708; opacity: 0; }
+  .it { font-size: 2.5em; padding: 0.65em 0.8em; border-radius: 0.5em; background: #eff4f1; } .it + .it { margin-top: 0.45em; }
+  .wire { position: absolute; left: 14%; top: 53cqw; width: 26em; }
+  .l { stroke-dasharray: 1; }
+  :global(.in) .l { transition: stroke-dashoffset 1s ease 0.5s; }
+  :global(.in) .in-it { transition: opacity 0.3s calc(1.3s + var(--n) * 0.2s), transform 0.5s var(--ease) calc(1.3s + var(--n) * 0.2s); }
+  :global(.in) .st b { transition: opacity 0.3s 2s; }
+  :global(.anim:not(.in)) .l { stroke-dashoffset: 1; }
+  :global(.anim:not(.in)) .in-it { opacity: 0; transform: translateX(-2em); }
+  :global(.anim:not(.in)) .ok { opacity: 0; }
+  :global(.anim:not(.in)) .off { opacity: 1; }
+</style>
