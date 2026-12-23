@@ -1,0 +1,89 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import Scene from '../../components/Scene.astro';
+import { tones } from '../../data/tones';
+import { studies } from '../../data/work';
+
+export function getStaticPaths() {
+  return studies.map((study, i) => ({ params: { slug: study.slug }, props: { study, next: studies[(i + 1) % studies.length] } }));
+}
+const { study, next } = Astro.props;
+---
+<Base title={`${study.name}, by Marcus Fan`} description={study.summary}>
+  <article>
+    <header>
+      <p class="name">{study.name}</p>
+      <h1>{study.headline}</h1>
+      <p class="sum">{study.summary}</p>
+      {study.link && <a class="pill accent" href={study.link.href}>{study.link.label} <Arrow /></a>}
+    </header>
+
+    <div class:list={['shot', 'scene-box', { wide: study.scene === 'kineo' }]} style={`--tone:${tones[study.scene].bg}`} aria-hidden="true">
+      <div class="inner scene-box"><Scene kind={study.scene} /></div>
+    </div>
+
+    <dl>
+      {study.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+    </dl>
+
+    {study.sections.map((s) => (
+      <section id={s.id}>
+        <h2>{s.title}</h2>
+        <div>
+          {s.scene && (
+            <div class="shot small scene-box" style={`--tone:${tones[s.scene].bg}`} aria-hidden="true">
+              <div class="inner scene-box"><Scene kind={s.scene} /></div>
+            </div>
+          )}
+          <ul>
+            {s.points.map((p) => <li><h3>{p.title}</h3><p>{p.detail}</p></li>)}
+          </ul>
+        </div>
+      </section>
+    ))}
+
+    <a class="next" href={`/work/${next.slug}/`}>
+      <span>Next project</span>
+      <strong>{next.name} <Arrow size={36} /></strong>
+    </a>
+  </article>
+</Base>
+
+<style>
+  article > header { padding: clamp(8rem, 16vh, 11rem) var(--pad) clamp(3rem, 6vw, 5rem); display: grid; justify-items: start; }
+  h1 { font-size: clamp(2.25rem, 5.2vw, 4.75rem); max-width: 14em; }
+  .name { font-size: var(--text-lead); color: var(--muted); margin-bottom: 0.75rem; }
+  .sum { margin: 1.75rem 0 2rem; font-size: var(--text-lead); max-width: 38em; }
+
+  .shot { background: var(--tone); height: min(56rem, 118vw); margin: 0 clamp(0px, 1.6vw, 1.5rem); border-radius: 6px; }
+  /* The drawings are made for a tall tile, so keep them at tile width and centre them */
+  .inner { position: absolute; inset: 0; margin: auto; width: min(100%, 44rem); overflow: visible; }
+  .wide .inner { width: 100%; }
+  @media (min-width: 48em) {
+    .shot { height: 42rem; }
+    .wide { height: auto; aspect-ratio: 16 / 9; max-height: none; }
+  }
+  .small { height: min(100cqw, 34rem); margin: 0 0 2.5rem; }
+  .small .inner { width: min(100%, 34rem); }
+
+  dl { padding: 2.5rem var(--pad) 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.5rem 2rem; }
+  dt { color: var(--muted); font-size: var(--text-small); }
+  dd { margin: 0.25rem 0 0; font-weight: 500; text-wrap: pretty; }
+
+  section { margin: var(--gap) var(--pad) 0; display: grid; gap: 2rem 3rem; border-top: 1px solid var(--line); padding-top: 2rem; }
+  section > div { min-width: 0; }
+  ul { display: grid; gap: 2.25rem 3rem; }
+  li p { margin-top: 0.5rem; color: var(--muted); max-width: 34em; }
+  @media (min-width: 60em) {
+    section { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+    ul { grid-template-columns: 1fr 1fr; }
+  }
+
+  .next { display: block; margin-top: var(--gap); padding: clamp(3rem, 6vw, 5rem) var(--pad); background: var(--fg); color: #f3f4f5; text-decoration: none; }
+  .next:focus-visible { outline-offset: -8px; }
+  .next span { color: #b4b9c1; }
+  .next strong { display: flex; align-items: center; gap: 1.25rem; font-size: var(--text-heading); font-stretch: 118%; font-weight: 550; letter-spacing: -0.03em; line-height: 1.2; }
+  .next :global(svg) { transition: transform 0.3s var(--ease); }
+  .next:hover :global(svg) { transform: translateX(8px); }
+</style>

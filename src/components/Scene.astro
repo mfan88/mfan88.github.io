@@ -1,0 +1,14 @@
+---
+import type { SceneKind } from '../data/work';
+import Portal from './scenes/Portal.astro';
+import Navigate from './scenes/Navigate.astro';
+import Kineo from './scenes/Kineo.astro';
+import BulkEdit from './scenes/BulkEdit.astro';
+import Errors from './scenes/Errors.astro';
+import Sync from './scenes/Sync.astro';
+import Telemetry from './scenes/Telemetry.astro';
+interface Props { kind: SceneKind }
+const scenes = { portal: Portal, navigate: Navigate, kineo: Kineo, bulk: BulkEdit, errors: Errors, sync: Sync, telemetry: Telemetry };
+const Picked = scenes[Astro.props.kind];
+---
+<Picked />

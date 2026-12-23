@@ -1,12 +1,13 @@
 ---
-// Self-hosted fonts (bundled at build time, no third-party request on GitHub Pages)
-import '@fontsource/syne/700.css';
-import '@fontsource/atkinson-hyperlegible-next/400.css';
-import '@fontsource/atkinson-hyperlegible-next/500.css';
-import '@fontsource/atkinson-hyperlegible-next/600.css';
+// Self-hosted variable fonts (bundled at build time, no third-party requests)
+import '@fontsource-variable/mona-sans/wdth.css';
+import '@fontsource-variable/jetbrains-mono';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 
-interface Props { title: string; description?: string }
-const { title, description = 'Portfolio of Marcus Fan, software engineer' } = Astro.props;
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -14,70 +15,98 @@ const { title, description = 'Portfolio of Marcus Fan, software engineer' } = As
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#f3f4f5" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <link rel="canonical" href={url} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
   <body>
-    <slot />
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
   </body>
 </html>
 
+<script>
+  // Scenes are drawn in their finished state. With motion allowed, rewind the
+  // ones still below the fold and play each once when it scrolls into view.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    }, { threshold: 0.35 });
+    document.querySelectorAll('.scene').forEach((s) => {
+      s.classList.add('anim');
+      io.observe(s);
+    });
+  }
+</script>
+
 <style is:global>
   :root {
-    /* Colour */
-    --bg: #eae9e6;
-    --surface: #f5f4f1;
-    --fg: #2b2b2b;
-    --muted: #5f5e5a;
-    --line: rgba(43, 43, 43, 0.14);
-    --accent: #1f4e4a;
-    --on-accent: #ffffff;
+    --bg: #f3f4f5;
+    --surface: #ffffff;
+    --fg: #14161a;
+    --muted: #5b6068;
+    --line: rgba(20, 22, 26, 0.14);
+    --accent: #ff6f3c;
 
-    /* Type: Syne for display, Atkinson Hyperlegible Next for everything else */
-    --font-display: 'Syne', 'Helvetica Neue', Arial, sans-serif;
-    --font-body: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font: 'Mona Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
 
-    /* Type scale (role → size); line-height and weight are paired in the rules below */
-    --text-caption: 0.8125rem;   /* 13px */
-    --text-label: 0.9375rem;     /* 15px */
-    --text-body: 1.0625rem;      /* 17px */
-    --text-lead: 1.25rem;        /* 20px */
-    --text-title: 1.5rem;        /* 24px, card titles */
-    --text-heading: clamp(2rem, 3.4vw, 2.5rem);   /* section h2 */
-    --text-display: clamp(2.4rem, 5.2vw, 3.5rem); /* hero h1 */
+    --text-small: 0.9375rem;
+    --text-body: 1.0625rem;
+    --text-lead: clamp(1.125rem, 1.5vw, 1.375rem);
+    --text-title: clamp(1.25rem, 1.8vw, 1.625rem);
+    --text-heading: clamp(1.875rem, 3.6vw, 3.25rem);
+    --text-display: clamp(2.375rem, 6vw, 5.5rem);
 
-    --pad: clamp(1.25rem, 3vw, 2.5rem);
-    --header-h: 4.25rem; /* sticky header height, used to offset anchor jumps */
+    --pad: clamp(1.25rem, 3.4vw, 3.25rem);
+    --gap: clamp(5rem, 10vw, 9rem);
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  @media (max-width: 35em) { :root { --header-h: 6.5rem; } }
-  * { box-sizing: border-box; margin: 0; }
-  html {
-    scroll-padding-block-start: calc(var(--header-h) + 1rem);
-    scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-  body {
-    background: var(--bg);
-    color: var(--fg);
-    font-family: var(--font-body);
-    font-size: var(--text-body);
-    line-height: 1.55;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-  h1, h2, h3 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
-    text-wrap: balance;
-  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: var(--text-body); line-height: 1.55; }
+  h1, h2, h3 { font-stretch: 118%; font-weight: 550; letter-spacing: -0.03em; line-height: 1.1; text-wrap: balance; }
+  h1 { font-size: var(--text-display); }
   h2 { font-size: var(--text-heading); }
-  h3 { font-size: var(--text-title); }
+  h3 { font-size: var(--text-title); letter-spacing: -0.02em; line-height: 1.2; }
   p { text-wrap: pretty; }
-  a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: from-font; }
-  :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 4px; }
-  ::selection { background: var(--accent); color: var(--on-accent); }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  a { color: inherit; text-underline-offset: 0.2em; }
+  ul, ol { list-style: none; padding: 0; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+  ::selection { background: var(--accent); color: var(--fg); }
+
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 30; background: var(--fg); color: #fff; padding: 0.75rem 1.25rem; border-radius: 99px; }
+  .skip:focus { top: 1rem; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 0.75rem; min-height: 3.25rem; padding: 0.75rem 1.75rem;
+    border: 1px solid rgba(20, 22, 26, 0.25); border-radius: 99px; font-weight: 500; line-height: 1.2; text-decoration: none;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .pill:hover { border-color: var(--fg); }
+  .pill.accent { background: var(--accent); border-color: var(--accent); }
+  .pill.accent:hover { background: #ff855a; border-color: #ff855a; }
+  .pill svg { flex: none; transition: transform 0.25s var(--ease); }
+  .pill:hover .right { transform: translateX(4px); }
+  .pill:hover .down { transform: translateY(4px); }
+
+  /* Scenes size everything in em, and 1em is 1% of the scene's width */
+  .scene-box { container-type: inline-size; position: relative; overflow: hidden; }
+  .scene { font-size: 1cqw; position: absolute; inset: 0; line-height: 1.35; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
 </style>

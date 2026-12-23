@@ -1,0 +1,31 @@
+---
+import Arrow from './Arrow.astro';
+import { links } from '../data/links';
+---
+<footer id="contact">
+  <div class="ask">
+    <h2>Hiring a software engineer? I’d like to hear about it.</h2>
+    <p>LinkedIn is the quickest way to reach me.</p>
+    <a class="pill accent" href={links.linkedin}>Message me on LinkedIn <Arrow /></a>
+  </div>
+  <div class="base">
+    <p>© {new Date().getFullYear()} Marcus Fan</p>
+    <p>English and French (DELF B2)</p>
+    <nav aria-label="Elsewhere">
+      <a href={links.github}>GitHub</a>
+      <a href={links.linkedin}>LinkedIn</a>
+      <a href={links.company}>fenna.tech</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--surface); padding: 0 var(--pad); }
+  .ask { min-height: 78svh; display: grid; justify-items: center; align-content: center; text-align: center; padding: 6rem 0; }
+  h2 { font-size: clamp(2.125rem, 5.4vw, 5rem); max-width: 17em; }
+  .ask p { margin: 1.75rem 0 2.25rem; color: var(--muted); font-size: var(--text-lead); }
+  .base { border-top: 1px solid var(--line); padding: 1.25rem 0 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem 2rem; font-size: var(--text-small); color: var(--muted); }
+  nav { display: flex; gap: 1.5rem; }
+  nav a { padding: 0.6rem 0; }
+  nav a:hover { color: var(--fg); }
+</style>

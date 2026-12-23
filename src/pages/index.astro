@@ -1,140 +1,126 @@
 ---
 import Base from '../layouts/Base.astro';
-import Showcase from '../components/Showcase.astro';
-import Experience from '../components/Experience.astro';
-import Projects from '../components/Projects.astro';
-
-const links = {
-  linkedin: 'https://www.linkedin.com/in/marcusfan888/',
-  github: 'https://github.com/mfan88',
-  company: 'https://www.fenna.tech',
-};
-const nav = [
-  { href: '#experience', label: 'Experience' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#about', label: 'About' },
-  { href: '#contact', label: 'Contact' },
-];
+import Arrow from '../components/Arrow.astro';
+import Tile from '../components/Tile.astro';
+import Pipeline from '../components/Pipeline.astro';
+import { roles } from '../data/experience';
+const stack = ['Swift', 'Next.js', 'React Native', 'Postgres', 'Python', 'TypeScript'];
 ---
-<Base title="Marcus Fan, software engineer">
-  <header class="site-header">
-    <a class="logo" href="#top">Marcus Fan</a>
-    <nav aria-label="Main">
-      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-    </nav>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <h1>
-        <span>Marcus Fan, software engineer.</span>
-        <span>I ship software that real users depend on.</span>
-      </h1>
-      <p class="lead">
-        Third-year Software Engineering and Ivey HBA dual degree at Western University, graduating 2029.
-        Most recently I built a secure video-upload portal for the Developmental Disabilities Association
-        and shipped Salesforce CPQ features at Veloce.
-      </p>
-      <div class="cta">
-        <a class="btn primary" href="#experience">See experience</a>
-        <a class="btn" href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="btn" href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="btn" href={links.company} target="_blank" rel="noopener noreferrer">Company</a>
-      </div>
-    </section>
-
-    <Showcase />
-
-    <div class="details">
-      <Experience />
-      <Projects />
-
-      <p class="also">
-        <span class="also-label">Also</span>
-        <span>Founder of fenna.tech (June 2026 to present), building practical software for clinics.</span>
-      </p>
-
-      <section id="about" class="about">
-        <h2>About</h2>
-        <div class="about-grid">
-          <div class="about-text">
-            <p>I'm a software engineering and business student who loves watching new technology turn into something genuinely useful, and I'm always looking for ways to put it in the hands of everyday professionals.</p>
-            <p>I'm also an entrepreneur working to help the care and healthcare sector support its professionals and the people they serve, at free or affordable rates.</p>
-          </div>
-          <img class="headshot" src="/headshot.jpg" alt="Headshot of Marcus Fan" width="900" height="900" />
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <footer id="contact" class="contact">
-    <h2>
-      <span>Hiring for a software engineering role?</span>
-      <span>I’d like to hear about it.</span>
-    </h2>
+<Base
+  title="Marcus Fan, software engineer"
+  description="Marcus Fan is a software engineer in Vancouver. He builds software for clinics and care teams, including the Upload Portal, NavigateMyDay and kineō."
+>
+  <section class="hero">
+    <h1>Hi, I’m Marcus, a software engineer based in Vancouver<span class="badge" aria-hidden="true" data-words={stack.join('|')}>TypeScript</span></h1>
+    <p>I build software for clinics and the people who work in them. Here’s some of it.</p>
     <div class="cta">
-      <a class="btn light" href={links.linkedin} target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
-      <a class="btn outline" href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="pill accent" href="#about">Find out more about me <Arrow /></a>
+      <a class="pill" href="#work">Keep scrolling to see my work <Arrow dir="down" /></a>
     </div>
-    <p class="fine">English and French (DELF B2). Based in Vancouver, studying in London, Ontario. © {new Date().getFullYear()} Marcus Fan</p>
-  </footer>
+    <i class="line" aria-hidden="true"></i>
+  </section>
+
+  <section id="work" aria-label="Work">
+    <div class="pair">
+      <Tile scene="portal" title="Upload Portal" label="Next.js, Microsoft 365" href="/work/upload-portal/" />
+      <Tile scene="navigate" title="NavigateMyDay" label="SwiftUI, MapKit, CarPlay" href="/work/navigatemyday/" />
+    </div>
+    <div class="full"><Tile wide scene="kineo" title="kineō" label="React, Tauri, React Native" href="/work/kineo/" /></div>
+    <div class="pair">
+      <Tile scene="bulk" title="3× faster quote editing" label="Veloce, Salesforce CPQ" href="/work/veloce/" />
+      <Tile scene="errors" title="Errors people can act on" label="Veloce, Salesforce CPQ" href="/work/veloce/#errors" />
+    </div>
+    <Pipeline />
+    <div class="pair last">
+      <Tile scene="sync" title="Offline-first sync" label="kineō, SQLite and PowerSync" href="/work/kineo/#sync" />
+      <Tile scene="telemetry" title="Western Formula Racing" label="TypeScript, React, Python" href="#experience" />
+    </div>
+  </section>
+
+  <section id="experience" class="exp">
+    <h2>Experience</h2>
+    <ol>
+      {roles.map((r) => (
+        <li>
+          <p class="when">{r.period}</p>
+          <div>
+            <h3>{r.title}</h3>
+            <p>{r.org}{r.kind && `, ${r.kind}`}</p>
+          </div>
+          <div class="what">
+            <p>{r.detail}</p>
+            <p class="tools">{r.tools}</p>
+            {r.href && <a href={r.href} aria-label={`See the work: ${r.title}, ${r.org}`}>See the work</a>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="about" class="about">
+    <img src="/headshot.jpg" alt="Marcus Fan" width="900" height="900" loading="lazy" />
+    <div>
+      <h2>I like software that gives people their time back</h2>
+      <p>I’m in my third year of a dual degree at Western University, in software engineering and business at Ivey. I graduate in 2029.</p>
+      <p>In 2026 I built one tool for one clinic. That turned into fenna.tech, where I make apps for care teams and independent practitioners, and keep them free or affordable.</p>
+      <p>Before university I taught kids to code in Scratch, Java and Python at Coding Pals, then coordinated its volunteer instructors. I was also a Shad fellow.</p>
+    </div>
+  </section>
 </Base>
 
+<script>
+  // Run through the stack once, then stop where it started
+  const badge = document.querySelector<HTMLElement>('.badge')!;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const words = badge.dataset.words!.split('|');
+    let i = 0;
+    const timer = setInterval(() => {
+      badge.textContent = words[i++];
+      badge.animate([{ transform: 'rotate(8deg) scale(0.94)' }, { transform: 'rotate(8deg)' }], { duration: 250, easing: 'ease-out' });
+      if (i === words.length) clearInterval(timer);
+    }, 800);
+  }
+</script>
+
 <style>
-  .site-header {
-    position: sticky; top: 0; z-index: 10;
-    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-    padding: 0.5rem var(--pad);
-    background: rgba(234, 233, 230, 0.88); backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
+  .hero { min-height: 94svh; padding: 8rem var(--pad) 0; display: grid; justify-items: center; align-content: center; text-align: center; }
+  .hero h1 { position: relative; max-width: 15.5em; }
+  .badge {
+    position: absolute; right: 0; bottom: calc(100% - 3.25rem); width: 7.25rem; height: 7.25rem; border-radius: 50%;
+    display: grid; place-items: center; background: var(--accent); font-size: 1rem; font-stretch: 100%; font-weight: 600; letter-spacing: -0.01em; transform: rotate(8deg);
   }
-  .logo { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; text-decoration: none; white-space: nowrap; }
-  nav { display: flex; flex-wrap: wrap; column-gap: clamp(1rem, 2.5vw, 2rem); }
-  nav a { color: var(--muted); text-decoration: none; font-size: var(--text-label); padding-block: 0.6rem; }
-  nav a:hover { color: var(--fg); }
+  .hero > p { margin: 2rem 0 2.25rem; color: var(--muted); font-size: var(--text-lead); max-width: 36em; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+  .line { width: 1px; height: 4.5rem; margin-top: 3rem; background: linear-gradient(var(--line), var(--fg)); }
 
-  .hero { padding: clamp(4rem, 10vw, 7.5rem) var(--pad) clamp(2rem, 5vw, 3rem); display: grid; gap: 1.75rem; }
-  .hero h1 { font-size: var(--text-display); line-height: 1.1; letter-spacing: -0.01em; text-wrap: initial; }
-  .hero h1 span, .contact h2 span { display: block; text-wrap: balance; }
-  .lead { font-size: var(--text-lead); line-height: 1.5; color: var(--muted); max-width: 62ch; }
+  #work { padding-top: var(--gap); }
+  .pair { display: grid; gap: clamp(1.25rem, 4.6vw, 4.5rem); padding: 0 var(--pad); margin-bottom: var(--gap); }
+  .full { padding: 0 clamp(0px, 1.6vw, 1.5rem); margin-bottom: var(--gap); }
+  .last { padding-top: var(--gap); margin-bottom: 0; }
 
-  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .btn {
-    display: inline-flex; align-items: center; padding: 0.7rem 1.15rem; border-radius: 10px;
-    font-size: var(--text-label); font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap;
-    border: 1px solid rgba(43, 43, 43, 0.25); color: var(--fg);
-    transition: background-color 0.2s, border-color 0.2s;
+  .exp { padding: calc(var(--gap) * 1.2) var(--pad) 0; }
+  .exp ol { margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .exp li { border-top: 1px solid var(--line); padding: 1.75rem 0 2.25rem; display: grid; gap: 0.75rem 2rem; }
+  .when, .tools { color: var(--muted); }
+  .what { max-width: 38em; display: grid; gap: 0.5rem; justify-items: start; }
+  .tools { font-size: var(--text-small); }
+  .what a { font-weight: 500; padding: 0.25rem 0; }
+
+  .about { padding: var(--gap) var(--pad); display: grid; gap: 2.5rem clamp(2.5rem, 7vw, 7rem); align-items: center; }
+  .about img { width: 100%; height: auto; border-radius: 6px; }
+  .about p { margin-top: 1.25rem; max-width: 36em; font-size: var(--text-lead); }
+  .about h2 + p { margin-top: 2rem; }
+
+  @media (min-width: 48em) {
+    .pair { grid-template-columns: 1fr 1fr; align-items: start; }
+    .pair > :global(:nth-child(2)) { margin-top: clamp(4rem, 9vw, 9rem); }
+    .about { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   }
-  .btn:hover { border-color: var(--fg); }
-  .btn.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-  .btn.primary:hover { background: #000; }
-
-  .details { padding: 0 var(--pad); max-width: 1180px; }
-  .also {
-    display: flex; gap: 2rem; align-items: baseline; flex-wrap: wrap;
-    padding: 1.5rem 0; margin: 1rem 0 0; border-block: 1px solid var(--line); color: var(--muted);
+  @media (min-width: 60em) {
+    .exp li { grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1.25fr); }
   }
-  .also-label { font-weight: 600; }
-
-  .about { padding: 4rem 0 6rem; }
-  .about h2 { margin-bottom: 1.25rem; }
-  .about-grid { display: grid; grid-template-columns: 1fr minmax(220px, 320px); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
-  .about p { max-width: 62ch; margin-bottom: 0.9rem; }
-  .muted { color: var(--muted); }
-  .headshot { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 6px; }
-  @media (max-width: 45em) { .about-grid { grid-template-columns: 1fr; } .headshot { max-width: 280px; order: -1; } }
-
-  .contact { background: #161616; color: #f6f5f1; padding: clamp(4rem, 8vw, 6rem) var(--pad) 3rem; display: grid; gap: 2.5rem; }
-  .contact h2 { font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.1; letter-spacing: -0.01em; text-wrap: initial; }
-  .btn.light { background: #f6f5f1; color: #161616; border-color: #f6f5f1; }
-  .btn.outline { color: #f6f5f1; border-color: rgba(246, 245, 241, 0.35); }
-  .btn.outline:hover { border-color: #f6f5f1; }
-  .fine { color: #bdbab1; font-size: var(--text-label); }
-
-  @media (max-width: 35em) {
-    .site-header { flex-wrap: wrap; row-gap: 0; padding-top: 0.75rem; }
-    .logo { flex-basis: 100%; }
-    nav { column-gap: 1.25rem; }
+  @media (max-width: 48em) {
+    .hero { min-height: 0; padding-top: 10.5rem; }
+    .badge { width: 5.5rem; height: 5.5rem; font-size: 0.8125rem; bottom: calc(100% + 0.5rem); }
   }
-  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 </style>

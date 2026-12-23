@@ -1,0 +1,127 @@
+---
+// Full-screen, scroll-driven walkthrough of the Upload Portal.
+// Without JavaScript or with reduced motion it reads as a plain list.
+import Arrow from './Arrow.astro';
+const chunks = Array.from({ length: 96 }, (_, i) => i);
+const steps = [
+  { title: 'Staff make a private link', text: 'It’s for one family, works once and expires on its own.' },
+  { title: 'The video uploads in pieces', text: 'Files can be up to 4 GB. If the connection drops, the upload picks up where it left off.' },
+  { title: 'The file names itself', text: 'The child’s details, the recording date and their age in weeks become the filename in the clinic’s OneDrive.' },
+  { title: 'The spreadsheet updates', text: 'The portal stamps the date received and moves the row to the done sheet.' },
+  { title: 'Staff get an email', text: 'It links straight to the video, so nobody has to go looking for it.' },
+];
+---
+<section class="pipe" aria-labelledby="pipe-title">
+  <div class="stick">
+    <div class="intro">
+      <p>Inside the Upload Portal</p>
+      <h2 id="pipe-title">How a video gets from a family to the clinic’s records</h2>
+    </div>
+    <ol>
+      {steps.map((s, i) => (
+        <li class:list={['step', { on: i === 0 }]}>
+          <div class="stage" aria-hidden="true">
+            {i === 0 && <p class="url"><span>upload.example.org/</span>k7Qm-2vXe</p>}
+            {i === 1 && <div class="grid">{chunks.map((c) => <i style={`--c:${c}`}></i>)}</div>}
+            {i === 2 && <p class="fname"><span>child-a</span>_<span>2026-07-14</span>_<span>14w</span>.mp4</p>}
+            {i === 3 && (
+              <div class="sheet">
+                <div><span>Child</span><span>Video received</span></div>
+                <div class="hot"><span>Child A</span><span>Jul 14, 2026</span></div>
+                <div><span>Child B</span><span>Waiting</span></div>
+                <div><span>Child C</span><span>Waiting</span></div>
+              </div>
+            )}
+            {i === 4 && <div class="mail"><p>A new video is ready</p><p>Child A, recorded July 14</p><b>Open in OneDrive</b></div>}
+          </div>
+          <div class="text"><h3>{s.title}</h3><p>{s.text}</p></div>
+        </li>
+      ))}
+    </ol>
+    <div class="foot">
+      <div class="ticks" aria-hidden="true">{steps.map(() => <i></i>)}</div>
+      <a class="pill accent" href="/work/upload-portal/">See the Upload Portal <Arrow /></a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const pipe = document.querySelector<HTMLElement>('.pipe');
+  if (pipe && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const steps = [...pipe.querySelectorAll<HTMLElement>('.step')];
+    const ticks = [...pipe.querySelectorAll<HTMLElement>('.ticks i')];
+    pipe.classList.add('pinned');
+    let queued = false;
+    const draw = () => {
+      queued = false;
+      const r = pipe.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+      const at = p * steps.length;
+      const active = Math.min(steps.length - 1, Math.floor(at));
+      steps.forEach((s, i) => {
+        s.classList.toggle('on', i === active);
+        const own = Math.min(1, Math.max(0, at - i));
+        s.style.setProperty('--p', own.toFixed(3));
+        ticks[i].style.setProperty('--p', own.toFixed(3));
+      });
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    draw();
+  }
+</script>
+
+<style>
+  .pipe { --p: 1; background: #0f1114; color: #f3f4f5; }
+  .stick { padding: 6rem var(--pad) 3rem; display: grid; gap: 3rem; }
+  .intro p { color: #b4b9c1; margin-bottom: 0.5rem; }
+  .intro h2 { font-size: var(--text-title); max-width: 22em; }
+  ol { display: grid; gap: 4rem; }
+  .step { display: grid; gap: 1.5rem; }
+  .text h3 { font-size: var(--text-heading); line-height: 1.1; }
+  .text p { margin-top: 0.75rem; color: #c3c7ce; font-size: var(--text-lead); max-width: 34em; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; }
+  .foot .pill { color: var(--fg); }
+  .ticks { display: none; }
+
+  .url, .fname { font-family: var(--mono); font-size: clamp(1.125rem, 4.6vw, 4.25rem); letter-spacing: -0.04em; line-height: 1.3; }
+  .url span { color: #8d939d; }
+  .url { overflow-wrap: anywhere; }
+  .fname { overflow-wrap: anywhere; }
+  .fname span { color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(16, 1fr); gap: clamp(3px, 0.5vw, 8px); width: min(100%, 64rem); }
+  .grid i { aspect-ratio: 1; border-radius: 15%; background: #2a2e35; position: relative; overflow: hidden; }
+  .grid i::after { content: ''; position: absolute; inset: 0; background: var(--accent); opacity: clamp(0, (var(--p) * 115 - var(--c)) * 1, 1); }
+  .sheet { width: min(100%, 52rem); font-size: clamp(1rem, 2.1vw, 1.75rem); background: #fff; color: var(--fg); border-radius: 10px; overflow: hidden; }
+  .sheet div { display: grid; grid-template-columns: 1fr 1fr; padding: 0.7em 1.1em; }
+  .sheet div:first-child { background: #e4ece7; font-weight: 600; }
+  .sheet div + div { border-top: 1px solid #dfe2e6; }
+  .hot span:last-child { font-weight: 650; color: #14663f; }
+  .mail { width: min(100%, 40rem); background: #fff; color: var(--fg); border-radius: 14px; padding: clamp(1.5rem, 3vw, 2.75rem); font-size: clamp(1rem, 1.6vw, 1.375rem); }
+  .mail p:first-child { font-size: 1.5em; font-weight: 650; letter-spacing: -0.02em; }
+  .mail b { display: inline-block; margin-top: 1.25em; background: var(--fg); color: #fff; font-weight: 600; padding: 0.6em 1.1em; border-radius: 8px; }
+
+  .pinned { height: 480vh; }
+  .pinned .stick { position: sticky; top: 0; height: 100svh; padding: 6rem var(--pad) 2.25rem; grid-template-rows: auto 1fr auto; gap: 1.5rem; }
+  .pinned ol { position: relative; display: block; }
+  .pinned .step { position: absolute; inset: 0; grid-template-rows: 1fr auto; opacity: 0; transition: opacity 0.35s; }
+  .pinned .step.on { opacity: 1; }
+  .pinned .stage { display: grid; align-content: center; min-height: 0; }
+  .pinned .grid { width: min(100%, 64rem, 105vh); }
+  .pinned .ticks { display: flex; gap: 6px; flex: 1; max-width: 26rem; }
+  .ticks i { flex: 1; height: 3px; border-radius: 3px; background: #343941; overflow: hidden; }
+  .ticks i::after { content: ''; display: block; height: 100%; background: #f3f4f5; transform: scaleX(var(--p)); transform-origin: left; }
+  @media (max-width: 48em) {
+    .pinned .ticks { flex-basis: 100%; max-width: none; }
+    .grid { grid-template-columns: repeat(12, 1fr); }
+  }
+  /* Too short to pin without clipping, e.g. a phone on its side */
+  @media (max-height: 34em) {
+    .pinned { height: auto; }
+    .pinned .stick { position: static; height: auto; }
+    .pinned ol { display: grid; }
+    .pinned .step { position: static; opacity: 1; --p: 1 !important; }
+    .pinned .ticks { display: none; }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+// Simplified drawing of the parent-facing upload page
+---
+<div class="scene">
+  <div class="phone">
+    <div class="head">Developmental<br />Disabilities Association</div>
+    <div class="body">
+      <p class="h">General Movement Assessment Video Upload</p>
+      <p class="l">Date recorded</p>
+      <div class="field">2026-07-14</div>
+      <p class="l">Video</p>
+      <div class="file">
+        <span class="thumb"><svg viewBox="0 0 10 10"><path d="M3 2v6l5-3z" fill="#fff" /></svg></span>
+        <div class="prog"><span>IMG_2041.mov</span><div class="track"><i></i></div></div>
+      </div>
+      <div class="done"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m2.5 6.5 2.5 2.5 4.5-5.5" /></svg>Video sent to the clinic</div>
+    </div>
+  </div>
+</div>
+<style>
+  .phone { position: absolute; left: 50%; top: 9%; translate: -50%; width: 56em; height: 120em; background: #fff; color: #0c1b30; border: 1.6em solid #05101f; border-radius: 9em; overflow: hidden; box-shadow: 0 4em 10em rgba(0, 0, 0, 0.35); }
+  .head { padding: 2.2em 1.9em 1em; font-weight: 650; border-bottom: 0.28em solid #e08a2b; line-height: 1.25; }
+  .head, .l, .field, .file, .done { font-size: 2.3em; }
+  .body { padding: 4em 4.4em; }
+  .h { font-size: 4.2em; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+  .l { font-weight: 650; margin: 1.4em 0 0.5em; }
+  .field { border: 0.08em solid #c9cfd8; border-radius: 0.4em; padding: 0.6em 0.8em; }
+  .file { display: flex; align-items: center; gap: 0.8em; border: 0.08em solid #c9cfd8; border-radius: 0.4em; padding: 0.7em; }
+  .thumb { width: 2.6em; height: 2.6em; border-radius: 0.3em; background: #12263f; display: grid; place-items: center; flex: none; }
+  .thumb svg { width: 1.2em; }
+  .prog { flex: 1; display: grid; gap: 0.45em; }
+  .track { height: 0.45em; border-radius: 1em; background: #e6e9ee; overflow: hidden; }
+  .track i { display: block; height: 100%; background: #e08a2b; border-radius: inherit; transform-origin: left; }
+  .done { margin-top: 1em; display: flex; align-items: center; gap: 0.5em; font-weight: 600; color: #17633f; background: #e2f3e9; border-radius: 0.4em; padding: 0.6em 0.8em; }
+  .done svg { width: 1.2em; }
+  :global(.in) .track i { transition: transform 2.2s cubic-bezier(0.5, 0, 0.3, 1) 0.2s; }
+  :global(.in) .done { transition: opacity 0.4s 2.4s, transform 0.5s var(--ease) 2.4s; }
+  :global(.anim:not(.in)) .track i { transform: scaleX(0.04); }
+  :global(.anim:not(.in)) .done { opacity: 0; transform: translateY(0.6em); }
+</style>

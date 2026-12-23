@@ -1,0 +1,59 @@
+---
+import { links } from '../data/links';
+const nav = [
+  { href: '/#work', label: 'Work' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#about', label: 'About' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+<header class="bar">
+  <a class="name" href="/">Marcus Fan</a>
+  <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
+</header>
+
+<dialog class="menu" aria-label="Menu">
+  <div class="top">
+    <span class="name">Marcus Fan</span>
+    <button class="burger close" type="button" aria-label="Close menu"><i></i><i></i></button>
+  </div>
+  <nav aria-label="Main">
+    <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+  </nav>
+  <p class="out">
+    <a href={links.linkedin}>LinkedIn</a>
+    <a href={links.github}>GitHub</a>
+    <a href={links.company}>fenna.tech</a>
+  </p>
+</dialog>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('.menu')!;
+  document.querySelector('.bar .burger')!.addEventListener('click', () => menu.showModal());
+  menu.querySelector('.close')!.addEventListener('click', () => menu.close());
+  menu.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => menu.close()));
+</script>
+
+<style>
+  /* The name scrolls away with the page; only the menu button follows, inverted against whatever is behind it */
+  .bar { position: absolute; inset: 0 0 auto; padding: 1.25rem var(--pad); height: 5.25rem; display: flex; align-items: center; }
+  .bar .burger { position: fixed; top: 1.25rem; right: var(--pad); z-index: 20; color: #fff; mix-blend-mode: difference; }
+  .name { font-stretch: 118%; font-weight: 600; font-size: 1.1875rem; letter-spacing: -0.02em; text-decoration: none; }
+  .burger { width: 2.75rem; height: 2.75rem; margin-right: -0.5rem; display: grid; place-content: center; gap: 8px; background: none; border: 0; color: inherit; cursor: pointer; }
+  .burger i { width: 28px; height: 2px; background: currentColor; transition: transform 0.25s var(--ease); }
+  .burger:not(.close):hover i:first-child { transform: translateX(-4px); }
+  .burger:not(.close):hover i:last-child { transform: translateX(4px); }
+  .close i:first-child { transform: translateY(5px) rotate(45deg); }
+  .close i:last-child { transform: translateY(-5px) rotate(-45deg); }
+
+  .menu { width: 100%; max-width: none; height: 100dvh; max-height: none; border: 0; padding: 1.25rem var(--pad) 2.5rem; background: var(--fg); color: #f3f4f5; }
+  .menu[open] { display: grid; grid-template-rows: auto 1fr auto; animation: fade 0.25s ease; }
+  @keyframes fade { from { opacity: 0; } }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  nav { align-self: center; }
+  nav a { display: inline-block; padding: 0.15em 0; font-size: clamp(2.5rem, min(8vw, 12vh), 6rem); font-stretch: 118%; font-weight: 550; letter-spacing: -0.03em; line-height: 1.1; text-decoration: none; transition: color 0.2s, transform 0.3s var(--ease); }
+  nav a:hover, nav a:focus-visible { color: var(--accent); transform: translateX(0.15em); }
+  .out { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
+  .out a { padding: 0.5rem 0; color: #b9bdc4; }
+  .out a:hover { color: #fff; }
+</style>
