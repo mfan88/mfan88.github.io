@@ -31,15 +31,15 @@ export const roles: Role[] = [
     title: 'Machine Learning Researcher',
     org: 'Western Formula Racing',
     period: 'Jan to May 2026',
-    detail: 'Machine learning research in Python for Western University’s student race team.',
+    detail: 'Began research into a model that predicts which adjustments the driver should make, for Western University’s student race team.',
     tools: 'Python, machine learning',
   },
   {
     title: 'Data Acquisition Software Engineer',
     org: 'Western Formula Racing',
     period: 'Sep 2025 to Jan 2026',
-    detail: 'Built TypeScript and React components for the data acquisition subsystem.',
-    tools: 'TypeScript, React',
+    detail: 'Built the frontend of an analysis website that tracks live CAN bus data from the car during testing and races.',
+    tools: 'TypeScript, React, CAN bus',
   },
   {
     title: 'Software Engineer',
